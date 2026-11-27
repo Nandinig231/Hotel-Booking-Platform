@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StayEase</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            width: 90%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            color: #173b57;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        .role-btn {
+            width: 100%;
+            padding: 15px;
+            background: #173b57;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .role-btn:hover {
+            background: #245879;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #173b57;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #245879;
+        }
+
+        a {
+            color: #173b57;
+            text-decoration: none;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-btn {
+            background: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>StayEase</h1>
+    <p>Welcome to StayEase Booking System</p>
+
+    <!-- Login Type Selection -->
+    <div id="roleSelection">
+
+        <h3 style="text-align:center;color:#173b57;">
+            Select Login Type
+        </h3>
+
+        <button class="role-btn" onclick="showUserLogin()">
+            👤 User Login
+        </button>
+
+        <button class="role-btn" onclick="goToAdminLogin()">
+            🔐 Admin Login
+        </button>
+
+        <div class="message">
+            <a href="../index.html">Back to Home</a>
+        </div>
+
+    </div>
+
+    <!-- User Login Form -->
+    <div id="userLoginForm" class="hidden">
+
+        <h3 style="text-align:center;color:#173b57;">
+            User Login
+        </h3>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Your Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Your Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div class="message">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+        <div class="message">
+            <a href="#" onclick="backToSelection(); return false;">
+                Back to Login Selection
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Show User Login
+    function showUserLogin() {
+
+        document.getElementById("roleSelection").classList.add("hidden");
+
+        document.getElementById("userLoginForm").classList.remove("hidden");
+
+        document.getElementById("email").value =
+            localStorage.getItem("lastRegisteredEmail") || "";
+    }
+
+    // Open Admin Login
+    function goToAdminLogin() {
+        window.location.href = "admin-login.html";
+    }
+
+    // Back to Selection
+    function backToSelection() {
+
+        document.getElementById("userLoginForm").classList.add("hidden");
+
+        document.getElementById("roleSelection").classList.remove("hidden");
+    }
+
+    // User Login
+    document.getElementById("loginForm").addEventListener("submit",
+        function(event) {
+
+            event.preventDefault();
+
+            let email = document.getElementById("email").value.trim().toLowerCase();
+
+            let password = document.getElementById("password").value;
+
+            let users = JSON.parse(
+                localStorage.getItem("users")
+            ) || [];
+
+            let user = users.find(function(item) {
+                return item.email.toLowerCase() === email &&
+                       item.password === password;
+            });
+
+            if (user) {
+
+                localStorage.setItem("userName", user.name);
+
+                localStorage.setItem("userEmail", user.email);
+
+                alert("Login Successful! Welcome " + user.name);
+
+                window.location.href = "../index.html";
+
+            } else {
+
+                alert("Invalid Email or Password. Please try again.");
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>

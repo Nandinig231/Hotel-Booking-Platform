@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StayEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #173b57;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            color: #173b57;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #173b57;
+            font-size: 27px;
+        }
+
+        .menu {
+            margin-top: 35px;
+        }
+
+        .menu h2 {
+            color: #173b57;
+            margin-bottom: 18px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .menu-item h3 {
+            color: #173b57;
+            margin-bottom: 10px;
+        }
+
+        .menu-item p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .menu-item a {
+            display: inline-block;
+            background: #173b57;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .menu-item a:hover {
+            background: #245879;
+        }
+
+        .logout {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .bookings-section {
+            margin-top: 35px;
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .bookings-section h2 {
+            color: #173b57;
+            margin-bottom: 18px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #173b57;
+            color: white;
+        }
+
+        td {
+            color: #444;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .confirmed {
+            color: green;
+        }
+
+        .cancelled {
+            color: red;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+
+        footer {
+            background: #173b57;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .stats, .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>StayEase Admin</h2>
+
+    <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-hotels.html">Hotels</a>
+        <a href="admin-bookings.html">Bookings</a>
+        <a href="admin-users.html">Users</a>
+        <a href="admin-analytics.html">📊 Advanced Analytics</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Welcome to StayEase Management System</p>
+
+    <div class="stats">
+
+        <div class="card">
+            <p>Total Hotels</p>
+            <h2 id="totalHotels">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Bookings</p>
+            <h2 id="totalBookings">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Registered Users</p>
+            <h2 id="totalUsers">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2 id="totalRevenue">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Customer Reviews</p>
+            <h2 id="totalReviews">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Confirmed Bookings</p>
+            <h2 id="confirmedBookings">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="bookings-section">
+
+        <h2>Recent Customer Bookings</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer Name</th>
+                        <th>Contact Number</th>
+                        <th>Hotel</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentBookings">
+                    <tr>
+                        <td colspan="8" class="empty">
+                            Loading bookings...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="menu">
+
+        <h2>Manage Website</h2>
+
+        <div class="menu-items">
+
+            <div class="menu-item">
+                <h3>Manage Hotels</h3>
+                <p>Add, edit and delete hotel details.</p>
+                <a href="admin-hotels.html">Manage Hotels</a>
+            </div>
+
+            <div class="menu-item">
+                <h3>Manage Bookings</h3>
+                <p>View all customer hotel bookings.</p>
+                <a href="admin-bookings.html">View Bookings</a>
+            </div>
+
+            <div class="menu-item">
+                <h3>Manage Users</h3>
+                <p>View registered customer details.</p>
+                <a href="admin-users.html">View Users</a>
+            </div>
+
+            <div class="menu-item">
+                <h3>Customer Reviews</h3>
+                <p>View and delete customer reviews.</p>
+                <a href="admin-reviews.html">View Reviews</a>
+            </div>
+
+            <div class="menu-item">
+                <h3>Website Home</h3>
+                <p>Visit the StayEase customer website.</p>
+                <a href="../index.html">Open Website</a>
+            </div>
+
+            <div class="menu-item">
+                <h3>Refresh Dashboard</h3>
+                <p>Update all dashboard statistics.</p>
+                <a href="#" onclick="loadDashboard(); return false;">Refresh</a>
+            </div>
+
+        </div>
+
+        <button class="logout" onclick="logoutAdmin()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 StayEase - Admin Dashboard</p>
+</footer>
+
+<script>
+
+    // Admin login check
+    if (localStorage.getItem("adminLogin") !== "true") {
+        alert("Please login as Admin");
+        window.location.href = "admin-login.html";
+    }
+
+    function loadDashboard() {
+
+        let hotels = JSON.parse(
+            localStorage.getItem("adminHotels")
+        ) || [];
+
+        let bookings = JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+        let users = JSON.parse(
+            localStorage.getItem("users")
+        ) || [];
+
+        let reviews = JSON.parse(
+            localStorage.getItem("hotelReviews")
+        ) || [];
+
+        let revenue = 0;
+
+        bookings.forEach(function(booking) {
+            revenue += Number(
+                booking.totalAmount ?? booking.total ?? 0
+            );
+        });
+
+        let confirmed = bookings.filter(function(booking) {
+            return (booking.bookingStatus || booking.status) === "Confirmed";
+        }).length;
+
+        document.getElementById("totalHotels").textContent =
+            hotels.length;
+
+        document.getElementById("totalBookings").textContent =
+            bookings.length;
+
+        document.getElementById("totalUsers").textContent =
+            users.length;
+
+        document.getElementById("totalRevenue").textContent =
+            "₹" + revenue.toLocaleString("en-IN");
+
+        document.getElementById("totalReviews").textContent =
+            reviews.length;
+
+        document.getElementById("confirmedBookings").textContent =
+            confirmed;
+
+        // Display recent bookings
+        let tbody = document.getElementById("recentBookings");
+
+        if (bookings.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        No bookings available.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        let recent = bookings.slice().reverse().slice(0, 10);
+
+        tbody.innerHTML = recent.map(function(booking) {
+
+            let bookingId = booking.bookingId || booking.id || "N/A";
+
+            let customerName =
+                booking.customerName ||
+                booking.userName ||
+                "N/A";
+
+            let contact =
+                booking.contactNumber ||
+                booking.customerPhone ||
+                booking.phone ||
+                "N/A";
+
+            let hotel =
+                booking.hotelName ||
+                booking.hotel ||
+                "N/A";
+
+            let checkIn =
+                booking.checkIn ||
+                booking.checkin ||
+                "N/A";
+
+            let checkOut =
+                booking.checkOut ||
+                booking.checkout ||
+                "N/A";
+
+            let amount = Number(
+                booking.totalAmount ?? booking.total ?? 0
+            );
+
+            let status =
+                booking.bookingStatus ||
+                booking.status ||
+                "N/A";
+
+            let statusClass =
+                status === "Confirmed" ? "confirmed" :
+                status === "Cancelled" ? "cancelled" : "";
+
+            return `
+                <tr>
+                    <td>${escapeHTML(bookingId)}</td>
+                    <td>${escapeHTML(customerName)}</td>
+                    <td>${escapeHTML(contact)}</td>
+                    <td>${escapeHTML(hotel)}</td>
+                    <td>${escapeHTML(checkIn)}</td>
+                    <td>${escapeHTML(checkOut)}</td>
+                    <td>₹${amount.toLocaleString("en-IN")}</td>
+                    <td class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    function logoutAdmin() {
+        localStorage.removeItem("adminLogin");
+        alert("Admin logged out successfully!");
+        window.location.href = "admin-login.html";
+    }
+
+    loadDashboard();
+
+</script>
+
+</body>
+</html>

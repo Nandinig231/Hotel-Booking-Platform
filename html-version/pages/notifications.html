@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - StayEase</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+header {
+    background: #173b67;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.notification {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #ddd;
+    border-left: 5px solid #173b67;
+}
+
+.notification.unread {
+    background: #eaf2ff;
+    border-left-color: #0875d1;
+}
+
+.notification h3 {
+    margin-top: 0;
+}
+
+.notification p {
+    color: #555;
+}
+
+.date {
+    font-size: 12px;
+    color: gray;
+}
+
+button {
+    background: #173b67;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #24568e;
+}
+
+.empty {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔔 StayEase Notifications</h1>
+    <a class="back" href="../index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+    <h2>My Notifications</h2>
+
+    <button onclick="markAllRead()">Mark All as Read</button>
+    <button onclick="clearNotifications()">Clear All</button>
+
+    <div id="notificationList"></div>
+
+</div>
+
+<script>
+
+function getNotifications() {
+    return JSON.parse(localStorage.getItem("notifications")) || [];
+}
+
+function saveNotifications(data) {
+    localStorage.setItem("notifications", JSON.stringify(data));
+}
+
+function addNotification(title, message) {
+    let notifications = getNotifications();
+
+    notifications.unshift({
+        id: Date.now(),
+        title: title,
+        message: message,
+        date: new Date().toLocaleString(),
+        read: false
+    });
+
+    saveNotifications(notifications);
+    displayNotifications();
+}
+
+function displayNotifications() {
+    let notifications = getNotifications();
+    let list = document.getElementById("notificationList");
+
+    if (notifications.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                <h3>📭 No Notifications</h3>
+                <p>You are all caught up!</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = notifications.map(n => `
+        <div class="notification ${n.read ? "" : "unread"}">
+            <h3>🔔 ${n.title}</h3>
+            <p>${n.message}</p>
+            <div class="date">${n.date}</div>
+            <button onclick="markRead(${n.id})">
+                Mark as Read
+            </button>
+        </div>
+    `).join("");
+}
+
+function markRead(id) {
+    let notifications = getNotifications();
+
+    notifications = notifications.map(n => {
+        if (n.id === id) {
+            n.read = true;
+        }
+        return n;
+    });
+
+    saveNotifications(notifications);
+    displayNotifications();
+}
+
+function markAllRead() {
+    let notifications = getNotifications();
+
+    notifications.forEach(n => n.read = true);
+
+    saveNotifications(notifications);
+    displayNotifications();
+}
+
+function clearNotifications() {
+    if (confirm("Are you sure you want to clear all notifications?")) {
+        localStorage.removeItem("notifications");
+        displayNotifications();
+    }
+}
+
+// Demo notification only when no notifications exist
+if (getNotifications().length === 0) {
+    addNotification(
+        "Welcome to StayEase!",
+        "Thank you for using StayEase Hotel Booking."
+    );
+}
+
+displayNotifications();
+
+</script>
+
+</body>
+</html>
+

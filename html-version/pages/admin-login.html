@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayEase - Admin Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 350px;
+            max-width: 85%;
+            background: white;
+            margin: 70px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 98%;
+            padding: 12px;
+            background: #123456;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #245580;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>StayEase Admin</h2>
+        <a href="../index.html">Home</a>
+    </header>
+
+    <div class="container">
+
+        <h2>Admin Login</h2>
+
+        <form onsubmit="adminLogin(event)">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Admin Dashboard Access</p>
+
+    </div>
+
+    <script>
+        function adminLogin(event) {
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (
+                email === "admin@stayease.com" &&
+                password === "admin123"
+            ) {
+                localStorage.setItem("adminLogin", "true");
+
+                alert("Admin Login Successful!");
+
+                window.location.href = "admin-dashboard.html";
+            } else {
+                alert("Invalid Admin Email or Password!");
+            }
+        }
+    </script>
+
+</body>
+</html>

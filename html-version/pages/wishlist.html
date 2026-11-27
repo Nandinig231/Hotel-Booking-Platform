@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist - StayEase</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background: #173b67;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 { margin: 0; }
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.container h2 { color: #173b67; }
+
+.hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 270px);
+    gap: 22px;
+    justify-content: start;
+}
+
+.hotel-card {
+    width: 270px;
+    max-width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 190px;
+    max-height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.hotel-info { padding: 16px; }
+
+.hotel-info h3 { color: #173b67; }
+
+.price {
+    color: #14823b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #e84363;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover { background: #c72e4d; }
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    background: white;
+    border-radius: 10px;
+}
+
+footer {
+    background: #173b67;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>StayEase 🏨</h1>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="wishlist.html">Wishlist ❤️</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>My Wishlist ❤️</h2>
+
+    <div class="hotel-grid" id="wishlistContainer"></div>
+
+    <div class="empty" id="emptyMessage">
+        Your Wishlist is Empty! ❤️
+        <br><br>
+        <a href="hotels.html">Explore Hotels</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 StayEase - Smart Hotel Booking Platform</p>
+</footer>
+
+<script>
+
+function displayWishlist() {
+
+    let wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    let container = document.getElementById("wishlistContainer");
+    let emptyMessage = document.getElementById("emptyMessage");
+
+    container.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    wishlist.forEach((hotel, index) => {
+
+        let card = document.createElement("div");
+        card.className = "hotel-card";
+
+        let image = document.createElement("img");
+        image.src = hotel.image;
+        image.alt = hotel.name;
+
+        image.onerror = function() {
+            this.onerror = null;
+            this.src =
+            "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800";
+        };
+
+        let info = document.createElement("div");
+        info.className = "hotel-info";
+
+        let title = document.createElement("h3");
+        title.textContent = hotel.name;
+
+        let location = document.createElement("p");
+        location.textContent =
+            "📍 " + hotel.city + " - " + hotel.area;
+
+        let rating = document.createElement("p");
+        rating.textContent = "⭐ " + (hotel.rating || 4) + " / 5";
+
+        let price = document.createElement("p");
+        price.className = "price";
+        price.textContent =
+            "₹" + Number(hotel.price).toLocaleString("en-IN") +
+            " / night";
+
+        let removeButton = document.createElement("button");
+        removeButton.textContent = "❤️ Remove from Wishlist";
+
+        removeButton.onclick = function() {
+            removeWishlist(index);
+        };
+
+        info.appendChild(title);
+        info.appendChild(location);
+        info.appendChild(rating);
+        info.appendChild(price);
+        info.appendChild(removeButton);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        container.appendChild(card);
+    });
+}
+
+function removeWishlist(index) {
+
+    let wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    wishlist.splice(index, 1);
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+    displayWishlist();
+}
+
+displayWishlist();
+
+</script>
+
+</body>
+</html>

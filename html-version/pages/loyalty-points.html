@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loyalty Points - StayEase</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+header {
+    background: #173b67;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.points-card {
+    background: linear-gradient(120deg, #173b67, #3685c8);
+    color: white;
+    text-align: center;
+    padding: 35px;
+    border-radius: 12px;
+}
+
+.points-card h1 {
+    font-size: 45px;
+    margin: 10px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+button {
+    background: #173b67;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #24568e;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #173b67;
+    color: white;
+}
+
+.note {
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⭐ StayEase Loyalty Program</h1>
+    <a href="../index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+    <div class="points-card">
+        <h2>My Loyalty Points</h2>
+        <h1 id="points">0</h1>
+        <p>Available Points</p>
+    </div>
+
+    <div class="card">
+        <h2>🎁 Rewards</h2>
+        <p>100 points = ₹100 discount</p>
+        <p>200 points = ₹200 discount</p>
+        <p>500 points = ₹500 discount</p>
+        <p class="note">Redeem points during your next booking.</p>
+    </div>
+
+    <div class="card">
+        <h2>🏆 Points History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Activity</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+
+            <tbody id="history"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+function getPoints() {
+    return Number(localStorage.getItem("loyaltyPoints")) || 0;
+}
+
+function displayPoints() {
+    document.getElementById("points").innerText = getPoints();
+
+    let history = JSON.parse(
+        localStorage.getItem("pointsHistory")
+    ) || [];
+
+    let tbody = document.getElementById("history");
+
+    if (history.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="3">No points history available.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = history.map(item => `
+        <tr>
+            <td>${item.date}</td>
+            <td>${item.activity}</td>
+            <td>+${item.points}</td>
+        </tr>
+    `).join("");
+}
+
+displayPoints();
+
+</script>
+
+</body>
+</html>
